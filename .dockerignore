@@ -1,0 +1,27 @@
+# Docker build context (Dockerfile). Secrets, local state and build output never enter the image.
+.git
+.github
+.claude
+.vscode
+.env
+.env.*
+!.env.example
+**/node_modules
+**/dist
+**/.cache
+**/*.tsbuildinfo
+**/.eslintcache
+apps/api/src/generated
+apps/api/storage
+apps/api/storage-e2e
+storage
+artifacts
+playwright-report
+test-results
+.lighthouseci
+e2e
+docs
+*.log
+Dockerfile
+.dockerignore
+render.yaml

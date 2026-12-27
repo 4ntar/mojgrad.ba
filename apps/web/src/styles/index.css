@@ -1,0 +1,654 @@
+/* MojGrad.ba design tokens, visual direction v2 "Fairy" (docs/DESIGN_SYSTEM.md §2–7).
+   Apple-like clarity (system typography, glass, generous radii) with Duolingo-like warmth
+   (chunky pressable buttons, bright accents). Palette from the owner's "Fairy" board:
+   #A163F7 purple · #6F88FC periwinkle · #45E3FF aqua · #FF7582 coral · #FFFEF2 cream.
+   The bright originals are decorative; text-bearing fills use the deeper steps (≥ 4.5:1).
+   Stock Tailwind colors are reset so off-palette colors cannot slip in. */
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+/* Inter with the optical-size axis: at large sizes it switches to its Display cut, the closest
+   open match to SF Pro Display. Apple devices use SF itself (first in the font stack). */
+@import "@fontsource-variable/inter/standard.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme static {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* Brand purple (anchor #A163F7 = 500). White text from 600 up. */
+  --color-brand-50: #f8f5ff;
+  --color-brand-100: #efe9fe;
+  --color-brand-200: #e0d2ff;
+  --color-brand-300: #cbb1ff;
+  --color-brand-400: #b589fe;
+  --color-brand-500: #a163f7;
+  --color-brand-600: #8848da;
+  --color-brand-700: #6f33b7;
+  --color-brand-800: #552190;
+  --color-brand-900: #3d136b;
+  --color-brand-950: #230543;
+
+  /* Iris periwinkle (anchor #6F88FC = 400) */
+  --color-iris-50: #f4f7fe;
+  --color-iris-100: #e7ecfe;
+  --color-iris-200: #ced9ff;
+  --color-iris-300: #abbefe;
+  --color-iris-400: #6f88fc;
+  --color-iris-500: #6881f4;
+  --color-iris-600: #5166d7;
+  --color-iris-700: #3f50b4;
+  --color-iris-800: #2d3a8e;
+  --color-iris-900: #1e2769;
+  --color-iris-950: #0e1442;
+
+  /* Aqua (anchor #45E3FF = 300) */
+  --color-aqua-50: #ebfafd;
+  --color-aqua-100: #d5f3fa;
+  --color-aqua-200: #a8e7f4;
+  --color-aqua-300: #45e3ff;
+  --color-aqua-400: #01b9d2;
+  --color-aqua-500: #0b9db3;
+  --color-aqua-600: #048194;
+  --color-aqua-700: #056877;
+  --color-aqua-800: #014e5a;
+  --color-aqua-900: #013740;
+
+  /* Coral (anchor #FF7582 = 400) */
+  --color-coral-50: #fff4f4;
+  --color-coral-100: #fee6e7;
+  --color-coral-200: #ffcccd;
+  --color-coral-300: #fea4a9;
+  --color-coral-400: #ff7582;
+  --color-coral-500: #df5868;
+  --color-coral-600: #c13d4f;
+  --color-coral-700: #a1293c;
+  --color-coral-800: #7d182b;
+  --color-coral-900: #5c0c1c;
+
+  /* Cream (the board's fourth swatch): warm surfaces, celebration cards */
+  --color-cream-50: #fffffa;
+  --color-cream-100: #fffef2;
+  --color-cream-200: #fbf6dc;
+  --color-cream-300: #f2e9bd;
+
+  /* Ink: neutrals tinted toward the board's navy backdrop (#2B3A52) */
+  --color-ink-50: #f8fafd;
+  --color-ink-100: #f1f4f8;
+  --color-ink-200: #e2e6ed;
+  --color-ink-300: #cfd5de;
+  --color-ink-400: #a3abb8;
+  --color-ink-500: #778190;
+  --color-ink-600: #596475;
+  --color-ink-700: #424e60;
+  --color-ink-800: #2a3648;
+  --color-ink-900: #182232;
+  --color-ink-950: #080f1c;
+  --color-canvas: #f3f4f9;
+
+  /* Functional hues outside the board, kept for meaning (success, caution, reopened, waste) */
+  --color-green-50: #edf9f1;
+  --color-green-100: #e6f6ec;
+  --color-green-400: #4cc77f;
+  --color-green-500: #1f9d55;
+  --color-green-600: #187a43;
+  --color-green-700: #14663a;
+  --color-green-800: #0e4a2a;
+  --color-amber-50: #fff8e6;
+  --color-amber-100: #fff4d6;
+  --color-amber-300: #ffd36b;
+  --color-amber-400: #ffc23d;
+  --color-amber-500: #e39b00;
+  --color-amber-700: #8a5300;
+  --color-orange-50: #fff0e6;
+  --color-orange-500: #f26b2a;
+  --color-orange-700: #a8461a;
+  --color-olive-50: #f1f5e3;
+  --color-olive-500: #8aa63a;
+  --color-olive-700: #5a6b1f;
+
+  /* Feedback */
+  --color-success: var(--color-green-500);
+  --color-success-fg: var(--color-green-700);
+  --color-success-tint: var(--color-green-100);
+  --color-warning: var(--color-amber-500);
+  --color-warning-fg: var(--color-amber-700);
+  --color-warning-tint: var(--color-amber-100);
+  --color-info: var(--color-iris-500);
+  --color-info-fg: var(--color-iris-700);
+  --color-info-tint: var(--color-iris-100);
+  /* danger solid carries white text (badges), so it uses the 600 step (5.19:1) */
+  --color-danger: var(--color-coral-600);
+  --color-danger-fg: var(--color-coral-700);
+  --color-danger-tint: var(--color-coral-100);
+
+  /* Report status: solid (markers, dots) / fg (text ≥ 4.5:1 on tint) / tint (pills) */
+  --color-status-submitted: var(--color-ink-500);
+  --color-status-submitted-fg: var(--color-ink-700);
+  --color-status-submitted-tint: var(--color-ink-100);
+  --color-status-review: var(--color-iris-500);
+  --color-status-review-fg: var(--color-iris-700);
+  --color-status-review-tint: var(--color-iris-100);
+  --color-status-verified: var(--color-brand-500);
+  --color-status-verified-fg: var(--color-brand-700);
+  --color-status-verified-tint: var(--color-brand-100);
+  --color-status-planned: var(--color-aqua-500);
+  --color-status-planned-fg: var(--color-aqua-700);
+  --color-status-planned-tint: var(--color-aqua-100);
+  --color-status-progress: var(--color-amber-500);
+  --color-status-progress-fg: var(--color-amber-700);
+  --color-status-progress-tint: var(--color-amber-100);
+  --color-status-resolved: var(--color-green-500);
+  --color-status-resolved-fg: var(--color-green-700);
+  --color-status-resolved-tint: var(--color-green-100);
+  --color-status-rejected: var(--color-coral-500);
+  --color-status-rejected-fg: var(--color-coral-700);
+  --color-status-rejected-tint: var(--color-coral-100);
+  --color-status-duplicate: var(--color-ink-400);
+  --color-status-duplicate-fg: var(--color-ink-600);
+  --color-status-duplicate-tint: var(--color-ink-100);
+  --color-status-reopened: var(--color-orange-500);
+  --color-status-reopened-fg: var(--color-orange-700);
+  --color-status-reopened-tint: var(--color-orange-50);
+
+  /* Category families: glyph ink / tile tint */
+  --color-cat-roads: var(--color-iris-700);
+  --color-cat-roads-tint: var(--color-iris-100);
+  --color-cat-lighting: var(--color-amber-700);
+  --color-cat-lighting-tint: var(--color-amber-100);
+  --color-cat-waste: var(--color-olive-700);
+  --color-cat-waste-tint: var(--color-olive-50);
+  --color-cat-water: var(--color-aqua-700);
+  --color-cat-water-tint: var(--color-aqua-100);
+  --color-cat-spaces: var(--color-green-700);
+  --color-cat-spaces-tint: var(--color-green-100);
+  --color-cat-access: var(--color-brand-700);
+  --color-cat-access-tint: var(--color-brand-100);
+  --color-cat-env: var(--color-coral-700);
+  --color-cat-env-tint: var(--color-coral-100);
+  --color-cat-other: var(--color-ink-700);
+  --color-cat-other-tint: var(--color-ink-100);
+}
+
+@theme {
+  /* SF Pro on Apple devices; Inter (optical sizes) everywhere else. */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Inter Variable", "Inter", ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-sans);
+  --font-heading: var(--font-sans);
+  --font-mono: ui-monospace, SFMono-Regular, "Cascadia Code", Consolas, monospace;
+
+  /* iOS-inspired ramp, a notch bolder than default (owner's request). Fluid where it helps. */
+  --text-display-xl: clamp(2.5rem, 1.55rem + 3.8vw, 4.75rem);
+  --text-display-xl--line-height: 1.02;
+  --text-display-xl--letter-spacing: -0.038em;
+  --text-display-xl--font-weight: 800;
+  --text-display: clamp(2rem, 1.5rem + 2vw, 3.25rem);
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.032em;
+  --text-display--font-weight: 800;
+  --text-h1: clamp(1.875rem, 1.6rem + 1.1vw, 2.5rem);
+  --text-h1--line-height: 1.1;
+  --text-h1--letter-spacing: -0.028em;
+  --text-h1--font-weight: 800;
+  --text-h2: clamp(1.4375rem, 1.3rem + 0.55vw, 1.875rem);
+  --text-h2--line-height: 1.16;
+  --text-h2--letter-spacing: -0.022em;
+  --text-h2--font-weight: 750;
+  --text-h3: clamp(1.1875rem, 1.13rem + 0.25vw, 1.375rem);
+  --text-h3--line-height: 1.25;
+  --text-h3--letter-spacing: -0.017em;
+  --text-h3--font-weight: 700;
+  --text-title: 1.0625rem;
+  --text-title--line-height: 1.35;
+  --text-title--letter-spacing: -0.014em;
+  --text-title--font-weight: 650;
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.55;
+  --text-body-lg--letter-spacing: -0.012em;
+  --text-body: 1rem;
+  --text-body--line-height: 1.5;
+  --text-body--letter-spacing: -0.011em;
+  --text-body-sm: 0.9375rem;
+  --text-body-sm--line-height: 1.45;
+  --text-body-sm--letter-spacing: -0.009em;
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.38;
+  --text-caption--letter-spacing: -0.004em;
+  --text-overline: 0.75rem;
+  --text-overline--line-height: 1.3;
+  --text-overline--letter-spacing: 0.045em;
+  --text-overline--font-weight: 700;
+  --text-kpi: clamp(2.25rem, 1.85rem + 1.4vw, 3.25rem);
+  --text-kpi--line-height: 1;
+  --text-kpi--letter-spacing: -0.04em;
+  --text-kpi--font-weight: 800;
+
+  /* Generous, continuous-looking corners (Apple), capsules for actions (iOS 26). */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 22px;
+  --radius-2xl: 28px;
+  --radius-3xl: 36px;
+  --radius-4xl: 44px;
+
+  /* Soft, diffuse elevation tinted with ink (never pure black) */
+  --shadow-xs: 0 1px 2px rgb(24 34 50 / 0.05);
+  --shadow-sm: 0 1px 2px rgb(24 34 50 / 0.04), 0 3px 10px -3px rgb(24 34 50 / 0.07);
+  --shadow-md: 0 2px 4px -1px rgb(24 34 50 / 0.04), 0 12px 28px -10px rgb(24 34 50 / 0.12);
+  --shadow-lg: 0 4px 12px -4px rgb(24 34 50 / 0.06), 0 24px 56px -18px rgb(24 34 50 / 0.18);
+  --shadow-xl: 0 32px 80px -24px rgb(24 34 50 / 0.26);
+  --shadow-card: 0 1px 1px rgb(24 34 50 / 0.03), 0 8px 24px -10px rgb(24 34 50 / 0.1);
+  --shadow-glow: 0 14px 36px -12px rgb(136 72 218 / 0.5);
+  --shadow-nav: 0 1px 0 rgb(255 255 255 / 0.7) inset, 0 18px 40px -14px rgb(24 34 50 / 0.28), 0 2px 8px -2px rgb(24 34 50 / 0.08);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --breakpoint-3xl: 120rem;
+
+  --animate-pulse-soft: pulse-soft 1.6s ease-in-out infinite;
+  --animate-aurora: aurora-spin 48s linear infinite;
+  --animate-aurora-reverse: aurora-spin 64s linear infinite reverse;
+  --animate-drift: drift 18s ease-in-out infinite alternate;
+  --animate-pop: pop 480ms var(--ease-spring) both;
+  --animate-shimmer: shimmer 1.6s ease-in-out infinite;
+  --animate-flash: flash 3.4s ease-out infinite;
+  /* AnimatedCount: the new number rolls in, the old one rolls out (up when the count grows) */
+  --animate-count-in-up: count-in-up 200ms var(--ease-out) both;
+  --animate-count-in-down: count-in-down 200ms var(--ease-out) both;
+  --animate-count-out-up: count-out-up 200ms var(--ease-out) both;
+  --animate-count-out-down: count-out-down 200ms var(--ease-out) both;
+  /* SupportCapsule: the arrow pops when support is given */
+  --animate-vote-pop: vote-pop 280ms var(--ease-spring) both;
+
+  @keyframes vote-pop {
+    from {
+      transform: scale(0.7);
+    }
+  }
+  @keyframes count-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+  @keyframes count-in-down {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+  }
+  @keyframes count-out-up {
+    to {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+  }
+  @keyframes count-out-down {
+    to {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+  @keyframes pulse-soft {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.55;
+    }
+  }
+  @keyframes aurora-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes drift {
+    from {
+      transform: translate3d(-6%, -4%, 0) scale(1);
+    }
+    to {
+      transform: translate3d(8%, 6%, 0) scale(1.12);
+    }
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: scale(0.92) translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes flash {
+    0%,
+    58% {
+      opacity: 0;
+    }
+    61% {
+      opacity: 0.8;
+    }
+    78%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+}
+
+/* Semantic tokens (shadcn-compatible names), resolved through CSS variables so a dark
+   theme can later be a token-file addition (DESIGN_SYSTEM §14). */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-active: var(--primary-active);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-warm: var(--surface-warm);
+  --color-surface-inverse: var(--surface-inverse);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  --color-overlay: var(--overlay);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+  --color-chart-7: var(--chart-7);
+  --color-chart-8: var(--chart-8);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.875rem;
+
+  --background: var(--color-canvas);
+  --foreground: var(--color-ink-900);
+  --card: #ffffff;
+  --card-foreground: var(--color-ink-900);
+  --popover: #ffffff;
+  --popover-foreground: var(--color-ink-900);
+  --primary: var(--color-brand-600);
+  --primary-hover: var(--color-brand-700);
+  --primary-active: var(--color-brand-800);
+  --primary-foreground: #ffffff;
+  --secondary: var(--color-ink-100);
+  --secondary-foreground: var(--color-ink-900);
+  --muted: var(--color-ink-100);
+  --muted-foreground: var(--color-ink-600);
+  --accent: var(--color-brand-50);
+  --accent-foreground: var(--color-brand-800);
+  --destructive: var(--color-danger);
+  --destructive-foreground: #ffffff;
+  /* Hairlines are decorative; input borders must reach 3:1 (WCAG 1.4.11): #858e9d = 3.31:1 on white */
+  --border: var(--color-ink-200);
+  --input: #858e9d;
+  --ring: var(--color-brand-500);
+
+  --surface: #ffffff;
+  --surface-muted: var(--color-ink-100);
+  --surface-warm: var(--color-cream-100);
+  --surface-inverse: var(--color-ink-900);
+  --border-subtle: var(--color-ink-200);
+  --border-strong: #858e9d;
+  --overlay: rgb(8 15 28 / 0.42);
+
+  --chart-1: var(--color-brand-500);
+  --chart-2: var(--color-iris-400);
+  --chart-3: var(--color-aqua-500);
+  --chart-4: var(--color-coral-400);
+  --chart-5: var(--color-amber-500);
+  --chart-6: var(--color-green-500);
+  --chart-7: var(--color-brand-800);
+  --chart-8: var(--color-ink-400);
+
+  /* Desktop floating sidebar (glass on canvas) */
+  --sidebar: rgb(255 255 255 / 0.72);
+  --sidebar-foreground: var(--color-ink-900);
+  --sidebar-primary: var(--color-brand-600);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: var(--color-brand-50);
+  --sidebar-accent-foreground: var(--color-brand-800);
+  --sidebar-border: rgb(255 255 255 / 0.7);
+  --sidebar-ring: var(--color-brand-500);
+
+  /* Gradients: decorative ones may use the bright originals; text-bearing ones may not */
+  --gradient-brand: linear-gradient(135deg, var(--color-brand-500) 0%, var(--color-iris-400) 55%, var(--color-aqua-300) 100%);
+  --gradient-cta: linear-gradient(135deg, var(--color-brand-600) 0%, var(--color-iris-600) 100%);
+  --gradient-sunset: linear-gradient(135deg, var(--color-coral-400) 0%, var(--color-brand-500) 100%);
+
+  /* Layout metrics used for scroll padding (focus never hides under sticky bars, WCAG 2.4.11).
+     The floating pill nav is 4rem tall and sits 0.75rem above the safe area. */
+  --app-header-h: 3.75rem;
+  --app-bottomnav-h: calc(5rem + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --app-header-h: 4.5rem;
+    --app-bottomnav-h: 0px;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    @apply font-sans;
+    font-weight: 450;
+    letter-spacing: -0.011em;
+    font-optical-sizing: auto;
+    -webkit-text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: calc(var(--app-header-h) + 0.75rem);
+    scroll-padding-bottom: calc(var(--app-bottomnav-h) + 0.75rem);
+  }
+  body {
+    @apply bg-background text-foreground;
+    min-height: 100dvh;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-brand-100);
+    color: var(--color-brand-900);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  /* Inputs at 16px+ prevent iOS zoom-on-focus */
+  input,
+  select,
+  textarea {
+    font-size: max(16px, 1em);
+  }
+}
+
+@layer components {
+  /* Frosted glass (navigation, floating panels). Opaque fallback where blur is unsupported. */
+  .glass {
+    background-color: rgb(255 255 255 / 0.94);
+    border: 1px solid rgb(255 255 255 / 0.65);
+  }
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass {
+      background-color: rgb(255 255 255 / 0.7);
+      -webkit-backdrop-filter: blur(22px) saturate(1.7);
+      backdrop-filter: blur(22px) saturate(1.7);
+    }
+  }
+  /* White content card: the default container for grouped content (Apple "inset grouped"). */
+  .surface-card {
+    background-color: var(--card);
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-card);
+    outline: 1px solid rgb(24 34 50 / 0.05);
+    outline-offset: -1px;
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .pt-safe {
+    padding-top: env(safe-area-inset-top);
+  }
+  /* Gradient headline accent. Large display text only (each end ≥ 4.9:1 on white). */
+  .text-gradient {
+    background-image: var(--gradient-cta);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  /* Spinners appear only after 300ms, so fast actions never flash (DESIGN_SYSTEM §7) */
+  .reveal-delayed {
+    animation: reveal 150ms ease-out 300ms both;
+  }
+}
+
+/* Used from inline styles (onboarding progress), so it lives outside @theme and is always emitted. */
+@keyframes fill-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* In-app preference (Postavke → Pristupačnost) behaves exactly like the OS setting. */
+html[data-motion="reduced"] *,
+html[data-motion="reduced"] *::before,
+html[data-motion="reduced"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Leaflet puts the attribution flush in the corner; inside a rounded map card the radius clips it, and
+   the tile attribution must always stay visible (docs/ARCHITECTURE.md G-15). Inset it as a small pill.
+   Unlayered and one class more specific than leaflet.css, which loads later with the map chunk. */
+.map-inset .leaflet-container .leaflet-control-attribution {
+  margin: 0 12px 10px 0;
+  border-radius: 9999px;
+  padding: 1px 8px;
+}
+/* The map page is a rounded card only from lg up (VA-34); on phones it is full-bleed and the pill nav sits
+   just above the corner, so the attribution stays flush there. */
+@media (width >= 64rem) {
+  .map-inset-lg .leaflet-container .leaflet-control-attribution {
+    margin: 0 12px 10px 0;
+    border-radius: 9999px;
+    padding: 1px 8px;
+  }
+}
+
+/* Problem heat map cells (Phase 12.2): SVG paths filled from the sequential brand ramp, five shades
+   10–12 OKLab lightness points apart at the 0.7 fill opacity (docs/DESIGN_SYSTEM.md §2.4). CSS fill/stroke override the colours
+   Leaflet writes as attributes; the opacities stay Leaflet's. The darker outline keeps even the
+   lightest cell visible on the map. */
+.leaflet-container path.mg-heat {
+  stroke: var(--color-brand-700);
+}
+.leaflet-container path.mg-heat-0 {
+  fill: var(--color-brand-200);
+}
+.leaflet-container path.mg-heat-1 {
+  fill: var(--color-brand-400);
+}
+.leaflet-container path.mg-heat-2 {
+  fill: var(--color-brand-600);
+}
+.leaflet-container path.mg-heat-3 {
+  fill: var(--color-brand-800);
+}
+.leaflet-container path.mg-heat-4 {
+  fill: var(--color-brand-950);
+}
+/* The selected cell: a white halo under a dark outline, visible on light and dark cells alike. */
+.leaflet-container path.mg-heat-halo {
+  stroke: var(--color-white);
+}
+.leaflet-container path.mg-heat-outline {
+  stroke: var(--color-ink-950);
+}
